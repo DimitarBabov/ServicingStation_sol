@@ -8,10 +8,12 @@ every town has a station in it or in a directly connected town. In graph terms t
 work is in pruning the search.
 
 **The approach:**
-- Graph built from the input, duplicate and self-loop edges dropped, nodes sorted by degree so
-  high-coverage towns are tried first.
-- Backtracking search that tracks which towns are already covered, removes nodes and edges as
-  they're decided, and cuts branches that can't beat the best answer found so far.
+- Build the graph from the input, dropping duplicate and self-loop edges.
+- Split it into connected components and solve each one separately; the answer is the sum.
+- Reduce the easy cases first: an isolated town needs its own station, and a town with one road
+  is covered best by a station at its neighbor. Tiny components are answered directly.
+- A greedy pass (high-degree towns first) gives an upper bound. Brute force then checks whether
+  fewer stations can still cover everything, counting down from that bound.
 - A random-graph generator for testing the solver beyond the sample input.
 
 **Files:** `servicing_station` has the full problem statement with sample input and output;
